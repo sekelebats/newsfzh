@@ -1,0 +1,8 @@
+{% macro card(post, level) %}
+{% set heading = level or "h3" %}
+<article class="card">
+  {% if post.data.heroImage %}<div class="media media--card"><img src="{{ post.data.heroImage }}" alt="" eleventy:widths="360,640,960" sizes="(min-width: 71.75em) 346px, (min-width: 60em) calc((100vw - 7rem) / 3), (min-width: 40em) calc((100vw - 5rem) / 2), calc(100vw - 3rem)"></div>{% endif %}
+  {% if post.data.category %}<span class="cat">{{ post.data.category }}</span>{% endif %}
+  <{{ heading }} class="card__title"><a class="stretched" href="{{ post.url }}">{{ post.data.title }}</a></{{ heading }}>
+</article>
+{% endmacro %}

@@ -1,0 +1,16 @@
+---
+layout: base.njk
+title: Kategori
+description: "Telusuri artikel Atlanticc berdasarkan kategori."
+permalink: /kategori/
+---
+<h1 class="section-label section-label--page">Kategori</h1>
+{% if collections.categoryList.length %}
+<div class="tags">
+  {% for cat in collections.categoryList %}
+  <a class="tag-card" href="/kategori/{{ cat.name | slug }}/"><span class="tag-name">{{ cat.name }}</span><span class="tag-count">{{ cat.count }} artikel</span></a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty">Belum ada kategori.</p>
+{% endif %}

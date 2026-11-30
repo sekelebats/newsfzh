@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://atlanticc.pages.dev/sitemap.xml
+
+# Block admin/config files (if any)
+Disallow: /admin/
+Disallow: /_site/
+Disallow: /node_modules/

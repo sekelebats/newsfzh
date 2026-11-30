@@ -1,0 +1,22 @@
+---
+layout: base.njk
+pagination:
+  data: collections.tagPages
+  size: 1
+  alias: pageData
+permalink: "{{ pageData.href }}"
+eleventyComputed:
+  title: "Topik: {{ pageData.key }}{% if pageData.pageIndex > 0 %} — Halaman {{ pageData.pageIndex + 1 }}{% endif %}"
+  description: "Semua artikel dengan topik {{ pageData.key }} di {{ site.title }}."
+---
+{% from "partials/card.njk" import card %}
+{% from "partials/pager.njk" import pager %}
+<h1 class="section-label section-label--page">Topik: {{ pageData.key }}</h1>
+{% if pageData.posts.length %}
+<section class="grid">
+  {% for post in pageData.posts %}{{ card(post, "h2") }}{% endfor %}
+</section>
+{% else %}
+<p class="empty">Belum ada artikel untuk topik ini.</p>
+{% endif %}
+{{ pager(pageData.prev, pageData.next, pageData.pageIndex + 1, pageData.totalPages) }}

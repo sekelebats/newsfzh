@@ -1,0 +1,63 @@
+---
+layout: base.njk
+permalink: /
+---
+{% from "partials/card.njk" import card %}
+{% from "partials/ad.njk" import adUnit %}
+{% set posts = collections.idPosts %}
+{% set hero = posts[0] %}
+{% set latest = posts | subarray(1, 7) %}
+{% set more = posts | subarray(7, 12) %}
+{% if hero %}
+<section class="hero" aria-label="Sorotan">
+  <article class="hero-card">
+    {% if hero.data.heroImage %}<div class="media media--hero"><img src="{{ hero.data.heroImage }}" alt="{{ hero.data.heroImageAlt or '' }}" eleventy:widths="640,1024,1500" sizes="(min-width: 71.75em) 1100px, calc(100vw - 3rem)" loading="eager" fetchpriority="high"></div>{% endif %}
+    <p class="eyebrow">{{ hero.data.category or "Laporan Utama" }}</p>
+    <h1 class="hero__title"><a class="stretched" href="{{ hero.url }}">{{ hero.data.title }}</a></h1>
+    {% if hero.data.dek %}<p class="dek">{{ hero.data.dek }}</p>{% endif %}
+    <p class="byline">{% if hero.data.author %}<span class="byline__author">Oleh {{ hero.data.author }}</span> · {% endif %}<time datetime="{{ hero.date.toISOString() }}">{{ hero.date | date }}</time></p>
+  </article>
+</section>
+{% else %}
+<section class="hero">
+  <h1 class="hero__title">{{ site.title }}</h1>
+  <p class="dek">Belum ada artikel. Tulisan pertama segera hadir.</p>
+</section>
+{% endif %}
+{% if latest.length %}
+<h2 class="section-label">Terbaru</h2>
+<section class="grid">
+  {% for post in latest %}{{ card(post) }}{% endfor %}
+</section>
+{% endif %}
+{% if ads.enabled and ads.client %}{{ adUnit(ads, ads.slots.home) }}{% endif %}
+{% if more.length %}
+<h2 class="section-label">Lainnya</h2>
+<section class="related">
+  <div class="related-list">
+    {% for post in more %}
+    <a href="{{ post.url }}"><span class="headline">{{ post.data.title }}</span><span class="num">{{ "0" if loop.index < 10 else "" }}{{ loop.index }}</span></a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% if posts.length > 1 %}<p class="more"><a class="button" href="/arsip/">Semua artikel →</a></p>{% endif %}
+{% if collections.tagList.length %}
+<h2 class="section-label">Jelajahi Topik</h2>
+<div class="tags">
+  {% for tag in collections.tagList %}
+  <a class="tag-card" href="/tag/{{ tag.name | slug }}/"><span class="tag-name">{{ tag.name }}</span><span class="tag-count">{{ tag.count }} artikel</span></a>
+  {% endfor %}
+</div>
+{% endif %}
+<section class="cta" aria-labelledby="cta-title">
+  <div>
+    <h2 id="cta-title">Ikuti lewat RSS</h2>
+    <p>Artikel baru langsung masuk ke pembaca RSS favoritmu, tanpa perlu mendaftar.</p>
+  </div>
+  <a class="button button--solid" href="/feed.xml">Berlangganan RSS</a>
+</section>
+<section class="about">
+  <p>Atlanticc adalah ruang tulis independen yang percaya bahwa cerita yang baik butuh ruang untuk bernapas. Kami menulis tanpa tenggat yang memaksa dan tanpa gimmick — cuma reportase dan esai yang layak dibaca.</p>
+  <p class="small">Didirikan 2026. Berbasis di Indonesia, dibaca di mana saja.</p>
+</section>

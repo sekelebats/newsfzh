@@ -1,0 +1,47 @@
+---
+layout: base.njk
+---
+{% from "partials/ad.njk" import adUnit %}
+{% set adsOn = ads.enabled and ads.client and not isStaticPage and not noindex %}
+{% set adMid = adUnit(ads, ads.slots.article) if adsOn else "" %}
+{% set adEnd = adUnit(ads, ads.slots.end) if adsOn else "" %}
+{% set related = collections.idPosts | relatedPosts(page.url, category, 5) %}
+<article{% if not isStaticPage %} data-pagefind-body{% endif %}>
+  <header class="post-header">
+    <p class="eyebrow">{{ category or "Laporan" }}</p>
+    <h1>{{ title }}</h1>
+    {% if dek %}<p class="dek">{{ dek }}</p>{% endif %}
+    {% if not isStaticPage %}
+    <div class="byline" data-pagefind-ignore>
+      <p>
+        {% if author %}<span class="byline__author">Oleh {{ author }}</span> · {% endif %}<time datetime="{{ page.date.toISOString() }}">{{ page.date | date }}</time>
+        {% if updated and (updated | date) != (page.date | date) %}· Diperbarui <time datetime="{{ updated.toISOString() }}">{{ updated | date }}</time>{% endif %}
+      </p>
+      <button class="button" id="share-btn" type="button" data-url="{{ metadata.url }}{{ page.url }}" hidden>Bagikan</button>
+    </div>
+    {% endif %}
+  </header>
+  {% if heroImage %}
+  <figure class="post-hero">
+    <div class="media media--hero"><img src="{{ heroImage }}" alt="{{ heroImageAlt or '' }}" eleventy:widths="640,1024,1500" sizes="(min-width: 71.75em) 1100px, calc(100vw - 3rem)" loading="eager" fetchpriority="high"></div>
+    {% if heroImageCaption %}<figcaption>{{ heroImageCaption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  <div class="post-body">{{ content | injectAd(3, adMid) | safe }}</div>
+  {% if tags and not isStaticPage and not noindex %}
+  <div class="post-tags" data-pagefind-ignore>
+    {% for tag in tags %}<a class="tag-pill" href="/tag/{{ tag | slug }}/">{{ tag }}</a>{% endfor %}
+  </div>
+  {% endif %}
+  {{ adEnd | safe }}
+</article>
+{% if related.length and not isStaticPage and not noindex %}
+<h2 class="section-label">Artikel Terkait</h2>
+<section class="related">
+  <div class="related-list">
+    {% for item in related %}
+    <a href="{{ item.url }}"><span class="headline">{{ item.data.title }}</span><span class="num">{{ "0" if loop.index < 10 else "" }}{{ loop.index }}</span></a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,25 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+Atlanticc adalah ruang tulis independen berisi artikel, esai, dan reportase, ditulis dalam Bahasa Indonesia. Sesekali ada artikel berbahasa Inggris — ditandai lewat field lang di tiap URL artikel di bawah, bukan lewat struktur situs terpisah.
+
+## Halaman utama
+
+- Beranda: {{ metadata.url }}/
+- Arsip: {{ metadata.url }}/arsip/
+- Kategori: {{ metadata.url }}/kategori/
+- Tentang: {{ metadata.url }}/tentang/
+
+## Artikel terbaru
+
+{% for post in collections.idPosts | subarray(0, 200) -%}
+- {{ post.data.title }} ({{ post.data.lang or "id" }}): {{ metadata.url }}{{ post.url }}
+{% endfor %}
+## Peta situs lengkap
+
+Sitemap XML: {{ metadata.url }}/sitemap.xml

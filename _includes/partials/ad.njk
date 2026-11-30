@@ -1,0 +1,1 @@
+{% macro adUnit(ads, slot) %}{% if ads.enabled and ads.client and slot %}<aside class="ad" aria-label="Iklan" data-pagefind-ignore><span class="ad__label">Iklan</span><ins class="adsbygoogle" data-ad-client="{{ ads.client }}" data-ad-slot="{{ slot }}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>{% endif %}{% endmacro %}

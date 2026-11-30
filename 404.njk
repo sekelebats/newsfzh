@@ -1,0 +1,26 @@
+#f8ff55---
+layout: base.njk
+title: Halaman tidak ditemukan
+description: "Halaman yang kamu cari tidak ada atau sudah dipindahkan."
+permalink: /404.html
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{% from "partials/card.njk" import card %}
+<section class="notfound">
+  <p class="eyebrow">Kesalahan 404</p>
+  <h1 class="notfound__title">Halaman tidak ditemukan</h1>
+  <p class="dek">Tautan yang kamu buka salah ketik, sudah dipindahkan, atau memang tidak pernah ada.</p>
+  <div class="actions">
+    <a class="button button--solid" href="/">Ke beranda</a>
+    <a class="button" href="/arsip/">Buka arsip</a>
+    <a class="button" href="/cari/">Cari artikel</a>
+  </div>
+</section>
+{% set recent = collections.idPosts | subarray(0, 3) %}
+{% if recent.length %}
+<h2 class="section-label">Mungkin kamu cari</h2>
+<section class="grid">
+  {% for post in recent %}{{ card(post) }}{% endfor %}
+</section>
+{% endif %}

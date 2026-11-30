@@ -1,0 +1,6 @@
+[
+  { "href": "/", "label": "Terbaru" },
+  { "href": "/kategori/", "label": "Kategori" },
+  { "href": "/arsip/", "label": "Arsip" },
+  { "href": "/tentang/", "label": "Tentang" }
+]

@@ -1,0 +1,66 @@
+---
+schemaType: WebPage
+---
+{% set pageDescription = description or dek or site.description %}
+{% set canonicalUrl = metadata.url + page.url %}
+{% set effectiveUpdated = updated or date %}
+{% set ogImage = (heroImage or site.ogImage) | absUrl(metadata.url) %}
+{% set pageLang = lang or site.lang %}
+<!doctype html>
+<html lang="{{ pageLang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#141414">
+<title>{% if page.url == "/" %}{{ site.title }} — {{ site.tagline }}{% elif title %}{{ title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ pageDescription }}">
+{% if noindex or pageData.thin %}<meta name="robots" content="noindex,follow">{% endif %}
+<link rel="canonical" href="{{ canonicalUrl }}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ metadata.url }}/feed.xml">
+{% if ads.client %}<meta name="google-adsense-account" content="{{ ads.client }}">{% endif %}
+<meta property="og:type" content="{% if schemaType == 'BlogPosting' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ title or site.title }}">
+<meta property="og:description" content="{{ pageDescription }}">
+{% if ogImage %}<meta property="og:image" content="{{ ogImage }}">{% endif %}
+<meta property="og:url" content="{{ canonicalUrl }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="{{ 'en_US' if pageLang == 'en' else 'id_ID' }}">
+<meta name="twitter:card" content="{{ 'summary_large_image' if ogImage else 'summary' }}">
+<meta name="twitter:title" content="{{ title or site.title }}">
+<meta name="twitter:description" content="{{ pageDescription }}">
+{% if ogImage %}<meta name="twitter:image" content="{{ ogImage }}">{% endif %}
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{{ schemaType }}",
+  {% if schemaType == "BlogPosting" %}
+  "headline": {{ title | dump | safe }},
+  {% if ogImage %}"image": {{ ogImage | dump | safe }},{% endif %}
+  "datePublished": "{{ date | dateToRfc3339 }}",
+  "dateModified": "{{ effectiveUpdated | dateToRfc3339 }}",
+  "inLanguage": "{{ pageLang }}",
+  "author": { "@type": "Person", "name": {{ (author or "fzh") | dump | safe }} },
+  "mainEntityOfPage": {{ canonicalUrl | dump | safe }},
+  {% endif %}
+  "name": {{ (title or site.title) | dump | safe }},
+  "description": {{ pageDescription | dump | safe }},
+  "url": {{ canonicalUrl | dump | safe }}
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+{% include "partials/header.njk" %}
+<main class="wrap main" id="main-content">
+{{ content | safe }}
+</main>
+{% include "partials/footer.njk" %}
+<script type="module" src="/script/menu.js"></script>
+{% if pageScript %}<script type="module" src="{{ pageScript }}"></script>{% endif %}
+{% if ads.enabled and ads.client %}<script type="module" src="/script/ads.js"></script>{% endif %}
+</body>
+</html>

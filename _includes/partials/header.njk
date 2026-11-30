@@ -1,0 +1,34 @@
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <p class="masthead__tagline">{{ site.tagline }}</p>
+    <a class="logo" href="/">{{ site.title }}<span class="logo__dot" aria-hidden="true">.</span></a>
+    <form class="search-desktop" action="/cari/" method="get" role="search">
+      <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" name="q" placeholder="Cari..." aria-label="Cari artikel" autocomplete="off" enterkeyhint="search">
+    </form>
+    <button class="icon-btn burger-btn" type="button" data-menu-open aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="site-nav" aria-label="Menu utama">
+      {% for item in nav %}<a href="{{ item.href }}"{% if page.url == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+    </nav>
+  </div>
+</header>
+<dialog class="mobile-menu" id="mobile-menu" aria-label="Menu">
+  <button class="icon-btn mobile-menu__close" type="button" data-menu-close aria-label="Tutup menu">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+  </button>
+  <form class="mobile-search" action="/cari/" method="get" role="search">
+    <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="search" name="q" placeholder="Cari artikel..." aria-label="Cari artikel" autocomplete="off" enterkeyhint="search">
+  </form>
+  <nav class="mobile-nav" aria-label="Menu seluler">
+    {% for item in nav %}<a href="{{ item.href }}"{% if page.url == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+  </nav>
+  {% if collections.tagList.length %}
+  <h2 class="mobile-menu__label">Topik</h2>
+  <div class="mobile-menu__tags">
+    {% for tag in collections.tagList %}<a href="/tag/{{ tag.name | slug }}/">{{ tag.name }}</a>{% endfor %}
+  </div>
+  {% endif %}
+</dialog>

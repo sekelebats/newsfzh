@@ -1,0 +1,9 @@
+{% macro pager(prev, next, current, total) %}
+{% if total > 1 %}
+<nav class="pager" aria-label="Halaman">
+  {% if prev %}<a class="button" rel="prev" href="{{ prev }}">← Sebelumnya</a>{% else %}<span></span>{% endif %}
+  <span class="pager__info">Halaman {{ current }} / {{ total }}</span>
+  {% if next %}<a class="button" rel="next" href="{{ next }}">Selanjutnya →</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}
+{% endmacro %}
